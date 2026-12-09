@@ -1,7 +1,7 @@
 # TrendAlgo Bot — BUILD_PLAN
 
 <!-- remaining-tally -->
-**Remaining:** AGENT 1 · LOCAL 0 · CLOUD 1 · AUTO 0 · HUMAN 0 · ADB 0 · **1 open**
+**Remaining:** AGENT 2 · LOCAL 1 · CLOUD 1 · AUTO 0 · HUMAN 0 · ADB 0 · **2 open**
 <!-- /remaining-tally -->
 <!-- tally note: DEX-P4b CLOUD; Sprint Audit-2026-11 + Sprint Avalonia-gaps + Sprint Polish-2026-11 + Sprint Polish2-2026-11 + Sprint Polish3-2026-11 + Sprint Polish4-2026-11 + Sprint Polish5-2026-11 archived -->
 > **Detail:** [`docs/specs/audit-remediation.md`](docs/specs/audit-remediation.md) · [`docs/CANONICAL_PLAN.md`](docs/CANONICAL_PLAN.md) · **Human gates:** [`docs/HUMAN_BACKLOG.md`](docs/HUMAN_BACKLOG.md) · **Risks:** [`docs/RISK_REGISTER.md`](docs/RISK_REGISTER.md)
@@ -128,7 +128,7 @@ Finished BUILD_PLAN rows live in [`COMPLETED_TASKS.md`](COMPLETED_TASKS.md).
 Standing queue for This Computer. Rows: `🔲 [AGENT][LOCAL] … — scope: path`.
 
 <!-- local-agent-lane:begin -->
-_No local agent items._
+- 🔲 [AGENT][LOCAL] Move the Avalonia shell to .NET 10 LTS (net10.0, Microsoft.Data.Sqlite 10.0.x, ci.yml setup-dotnet 10.0.x) — scope: shell/,.github/workflows/ci.yml (news P1, 2026-12-09) https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/
 <!-- local-agent-lane:end -->
 
 ### Cloud agent (Cursor Cloud)

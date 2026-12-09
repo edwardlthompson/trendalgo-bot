@@ -76,3 +76,13 @@ Catch-up for Nov 17–18 (the daily brief did not run those mornings).
 
 - [ ] Skip *SPV bases (and decide whether tokenized-stock x bases belong in the crypto desk) in the Kraken listing and pair scanners, with a fixture covering AAPLx and AAPLSPV — The Nov 24 change adds duplicate tokenized-stock entries that the scanner treats as separate assets. Label: `[AGENT]` · Priority: P3 · https://docs.kraken.com/exchange/changelog
 - [ ] If the VPS fronts the bot with nginx, upgrade it to >=1.30.8 (or >=1.31.10) or turn off http2 until then — Unauthenticated RCE in the front door that guards the trading API. Label: `[HUMAN]` · Priority: P3 · https://nginx.org/en/security_advisories.html
+
+## 2026-12-09
+
+**News and updates**
+
+- .NET 8 and .NET 9 reached end of support on Nov 10, 2026, and Microsoft's [December 8 servicing update](https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/) is the first Patch Tuesday they don't get. It fixes 26 CVEs in .NET 10 ([10.0.16](https://github.com/dotnet/core/releases/tag/v10.0.16)) and .NET 11 (11.0.1), including a .NET remote code execution bug (CVE-2026-133293), two Microsoft QUIC RCEs (CVE-2026-135352, CVE-2026-139922), a NuGet client RCE in the .NET 10 SDK (CVE-2026-136567), two .NET security feature bypasses and a long list of ASP.NET Core denial-of-service fixes; Microsoft's advice is to move to .NET 10 or 11 immediately. The Avalonia desktop shell (shell/TrendAlgo.Shell, shipped as a WiX MSI) targets `net8.0` with Microsoft.Data.Sqlite 8.0.11, and ci.yml builds it with `dotnet-version: "8.0.x"`, so the shell now ships on an unpatched runtime. The Python bot itself is unaffected.
+
+**Tasks for the planning agent**
+
+- [x] Move the Avalonia shell to .NET 10 LTS: retarget TrendAlgo.Shell to `net10.0`, bump Microsoft.Data.Sqlite to 10.0.x, switch the ci.yml `setup-dotnet` step to 10.0.x and rebuild the MSI — Since Nov 10 .NET 8 gets no security fixes, and December's 26 CVEs (incl. .NET and QUIC RCEs) are fixed only in .NET 10/11. Label: `[AGENT]` · Priority: P1 · https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/ (synced to BUILD_PLAN)
